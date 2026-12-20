@@ -44,6 +44,10 @@ The PDF step needs Playwright with Chromium (`npm i playwright && npx playwright
 
 **Claude app**: download `cv-remake.skill` from the [latest release](https://github.com/choubari/cv-remake/releases/latest) and upload it as a skill, if your plan or organization allows it.
 
+## Testing
+
+`node tests/crash-test.mjs` builds CVs of many sizes and awkward contents (long links, accents, special characters, missing sections) from both templates on Letter and A4, and checks that each page is either correct or honestly refused. It also sweeps from tiny to huge to make sure there is no size in between where the PDF step breaks.
+
 ## Made by Kawtar Choubari
 
 Software engineer, public speaker and content creator.

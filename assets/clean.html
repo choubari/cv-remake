@@ -5,7 +5,7 @@
 <title>[Full Name] - CV</title>
 <style>
   /* Clean preset. Change variables first, rules only if needed.
-     --fit is set by scripts/render.mjs to balance the page. Leave it at 0. */
+     --margin, --fit and --scale are set by scripts/render.mjs to make the margins equal. Leave --fit at 0, --scale at 1 and --lh as is. */
   :root {
     --text: #222;
     --heading: #333;
@@ -14,17 +14,21 @@
     --link: #1a4f8b;
     --margin: 0.6in;
     --fit: 0px;
+    --scale: 1;
+    --lh: 1.35;
     --font: "Lato", "Helvetica Neue", Helvetica, Arial, sans-serif;
   }
   * { box-sizing: border-box; }
   html, body { margin: 0; padding: 0; }
-  body { font-family: var(--font); color: var(--text); font-size: 10pt; line-height: 1.35; }
+  body { font-family: var(--font); color: var(--text); font-size: calc(10pt * var(--scale)); line-height: var(--lh); }
   .page { padding: var(--margin); }
+  li, p, .entry-title, .entry-company { overflow-wrap: anywhere; }
+  li, p { text-wrap: pretty; }
   a { color: var(--link); text-decoration: underline; }
 
   header { text-align: center; }
-  h1 { margin: 0; font-size: 28pt; font-weight: 400; color: var(--heading); line-height: 1.15; }
-  .contacts { margin-top: 4px; display: flex; justify-content: center; gap: 18px; font-size: 10pt; flex-wrap: wrap; }
+  h1 { margin: 0; font-size: calc(28pt * var(--scale)); font-weight: 400; color: var(--heading); line-height: 1.15; }
+  .contacts { margin-top: 4px; display: flex; justify-content: center; gap: 18px; font-size: calc(10pt * var(--scale)); flex-wrap: wrap; }
   .contacts span { display: inline-flex; align-items: center; gap: 6px; }
   .contacts svg { width: 11pt; height: 11pt; fill: var(--heading); }
 
@@ -33,17 +37,17 @@
   section { margin-top: calc(11px + var(--fit)); }
   h2 {
     display: flex; align-items: center; gap: 12px;
-    margin: 0 0 5px; font-size: 14pt; font-weight: 700; color: var(--heading); line-height: 1.2;
+    margin: 0 0 5px; font-size: calc(14pt * var(--scale)); font-weight: 700; color: var(--heading); line-height: 1.2;
   }
   h2::after { content: ""; flex: 1; border-top: 1.5px solid var(--rule); }
 
   .entry { margin-top: calc(7px + var(--fit)); position: relative; padding-left: 0.22in; }
   .entry:first-of-type { margin-top: 0; }
   .entry::before { content: ""; position: absolute; left: 0.02in; top: 0.5em; width: 6px; height: 6px; border: 1.3px solid var(--heading); border-radius: 50%; }
-  .entry-date { font-size: 9.5pt; font-weight: 700; color: var(--muted); }
-  .entry-company { font-size: 10pt; color: var(--muted); }
-  .entry-title { font-size: 11.5pt; font-weight: 700; color: var(--heading); margin-top: 1px; }
-  .entry-title .caption { font-weight: 400; color: var(--muted); font-size: 10.5pt; }
+  .entry-date { font-size: calc(9.5pt * var(--scale)); font-weight: 700; color: var(--muted); }
+  .entry-company { font-size: calc(10pt * var(--scale)); color: var(--muted); }
+  .entry-title { font-size: calc(11.5pt * var(--scale)); font-weight: 700; color: var(--heading); margin-top: 1px; }
+  .entry-title .caption { font-weight: 400; color: var(--muted); font-size: calc(10.5pt * var(--scale)); }
 
   ul { margin: 3px 0 0; padding-left: 0.18in; }
   li { margin-top: calc(2px + var(--fit) * 0.15); }

@@ -32,7 +32,11 @@ const { chromium } = loadPlaywright();
 // Paper size in CSS pixels (96 per inch).
 const SIZE = { letter: { w: 816, h: 1056, css: '8.5in 11in' }, a4: { w: 794, h: 1123, css: '210mm 297mm' } }[paper];
 const TOL = 6; // px tolerance on margins
-const MAX_FIT = 10; // px of extra spacing between blocks, never stretches type
+const MAX_FIT = 16; // px of extra spacing between blocks
+const MIN_M = 0.4 * 96; // smallest page margin, px
+const MAX_M = 1.0 * 96; // largest page margin, px
+const MIN_SCALE = 0.95; // smallest text scale (body stays at 9.5pt or more)
+const MAX_SCALE = 1.1; // largest text scale (11pt body)
 
 const browser = await chromium.launch();
 const page = await browser.newPage({ viewport: { width: SIZE.w, height: SIZE.h } });
@@ -57,49 +61,82 @@ const measure = (pageH, pageW) =>
         left = Math.min(left, b.left); right = Math.max(right, b.right);
       }
     }
-    return { top, bottom: H - bottom, left, right: W - right, contentBottom: bottom };
+    const cs = getComputedStyle(document.querySelector('.page'));
+    const padL = parseFloat(cs.paddingLeft), padR = parseFloat(cs.paddingRight);
+    return { top, bottom: H - bottom, left: padL, right: padR, contentBottom: bottom, overflowX: Math.max(0, right - (W - padR)), minLeft: left, padL };
   }, [pageH, pageW]);
 
-const setFit = (v) => page.evaluate((x) => document.documentElement.style.setProperty('--fit', `${x}px`), v);
-
-// 1. Fit check at zero extra spacing.
-await setFit(0);
-let m = await measure(SIZE.h, SIZE.w);
+// 1. Solve the page setup so all four margins are equal and the page is full.
+//    One looseness knob t from 0 (tight) to 1 (loose) moves margin, text scale and line height together,
+//    so short CVs get airier pages and long CVs get denser ones. Small spacing between blocks fine-tunes.
+const set = (k, v) => page.evaluate(([a, b]) => document.documentElement.style.setProperty(a, b), [k, v]);
+const baseLh = await page.evaluate(() => parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--lh')) || 1.3);
+const lerp = (a, b, t) => a + (b - a) * t;
+const state = { t: 0, fit: 0 };
+const params = () => ({ margin: lerp(MIN_M, MAX_M, state.t), scale: lerp(MIN_SCALE, MAX_SCALE, state.t), lh: baseLh - 0.08 * (1 - state.t) });
+const apply = async () => {
+  const q = params();
+  await set('--margin', `${q.margin}px`);
+  await set('--scale', String(q.scale));
+  await set('--lh', String(q.lh));
+  await set('--fit', `${state.fit}px`);
+  return measure(SIZE.h, SIZE.w);
+};
+// f = bottom gap minus top gap. f > 0: page not full. f < 0: content runs into the bottom margin.
+const f = (m) => m.bottom - m.top;
 const report = [];
 let failed = false;
-if (m.bottom < 0) {
-  console.error(`FAIL: content needs more than one page, about ${Math.ceil(-m.bottom)}px over. Shorten the content.`);
+
+state.t = 0;
+let m = await apply();
+if (f(m) < -TOL) {
+  console.error(`FAIL: content needs more than one page, about ${Math.ceil(-f(m))}px over even at the tightest setup (margin ${(MIN_M / 96).toFixed(2)}in, text scale ${MIN_SCALE}). Cut or tighten content.`);
   await browser.close();
   process.exit(1);
 }
-
-// 2. Balance: raise spacing between blocks until the bottom margin matches the top margin.
-let lo = 0, hi = MAX_FIT;
-if (m.bottom > m.top + TOL) {
-  for (let i = 0; i < 12; i++) {
+state.t = 1;
+m = await apply();
+if (f(m) < 0) {
+  let lo = 0, hi = 1; // largest t with f >= 0
+  for (let i = 0; i < 16; i++) {
     const mid = (lo + hi) / 2;
-    await setFit(mid);
-    m = await measure(SIZE.h, SIZE.w);
-    if (m.bottom > m.top) lo = mid;
-    else hi = mid;
+    state.t = mid;
+    m = await apply();
+    if (f(m) >= 0) lo = mid; else hi = mid;
   }
-  await setFit(lo);
-  m = await measure(SIZE.h, SIZE.w);
+  state.t = lo;
+  m = await apply();
 }
-const fit = await page.evaluate(() => document.documentElement.style.getPropertyValue('--fit'));
-report.push(`spacing added between blocks: ${fit || '0px'} (max ${MAX_FIT}px)`);
+if (f(m) > TOL) { // leftover gap (a line wrap can jump): spread it as spacing between blocks
+  let lo = 0, hi = MAX_FIT;
+  state.fit = hi;
+  m = await apply();
+  if (f(m) < 0) {
+    for (let i = 0; i < 12; i++) {
+      const mid = (lo + hi) / 2;
+      state.fit = mid;
+      m = await apply();
+      if (f(m) >= 0) lo = mid; else hi = mid;
+    }
+    state.fit = lo;
+    m = await apply();
+  }
+}
+const q = params();
+report.push(`page setup: margin ${(q.margin / 96).toFixed(2)}in, text scale ${q.scale.toFixed(2)} (body ${(10 * q.scale).toFixed(1)}pt), line height ${q.lh.toFixed(2)}, spacing added between blocks ${state.fit.toFixed(1)}px`);
 
 // 3. Margins.
+if (m.overflowX > 1) { failed = true; report.push(`FAIL text runs ${m.overflowX.toFixed(0)}px past the right margin (long unbreakable word or link?)`); }
 const px = (v) => `${v.toFixed(0)}px (${(v / 96).toFixed(2)}in)`;
 report.push(`margins  top ${px(m.top)}  bottom ${px(m.bottom)}  left ${px(m.left)}  right ${px(m.right)}`);
 const vals = [m.top, m.bottom, m.left, m.right];
 const spread = Math.max(...vals) - Math.min(...vals);
 if (spread > TOL) {
   failed = true;
-  const why = m.bottom > m.top + TOL
-    ? `bottom is ${(m.bottom - m.top).toFixed(0)}px emptier than top. Do not stretch type: add real content to fill it, or say what is missing.`
-    : m.bottom < m.top - TOL
-      ? `content runs ${(m.top - m.bottom).toFixed(0)}px into the bottom margin. Trim a line or two.`
+  const why = f(m) > TOL
+    ? `bottom is ${f(m).toFixed(0)}px emptier than top even at the largest margin (${(MAX_M / 96).toFixed(1)}in). The CV is too short for a full page: add real content (what is missing?), do not stretch type.`
+    : f(m) < -TOL
+      ? `content runs ${(-f(m)).toFixed(0)}px into the bottom margin. Trim a line or two.`
       : 'left and right differ from top and bottom. Check the page padding and any element overflowing sideways.';
   report.push(`FAIL margins differ by ${spread.toFixed(0)}px: ${why}`);
 } else {

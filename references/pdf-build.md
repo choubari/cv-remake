@@ -20,13 +20,19 @@ If there is no browser or no way to run the script, say so, and give a text mock
 
 ## What the script does
 
-- Renders with print styles and exports the PDF.
-- Fails if the content needs more than one page, and says by how many pixels.
-- Adds small, even spacing between sections and entries so the bottom margin matches the top margin. It never stretches type. If the content is still too short, it says how much space is left empty. Then say what real content is missing instead of stretching the layout.
+- Renders with print styles and exports the PDF, plus a preview image.
+- **Solves the page setup** so the page is full and all four margins are equal. One knob moves the page margin (0.40in to 1.00in), the text scale (body 9.5pt to 11pt) and the line height together: short CVs get an airier page, long ones a denser page. Then it adds up to 16px of spacing between blocks to fine-tune. Check the "page setup" line it prints.
+- **Refuses** when the content needs more than one page at the tightest setup, and says by how many pixels. Cut or tighten content, never shrink below 9.5pt.
+- **Says "too short"** when the page cannot be filled even at the loosest setup. Do not stretch it further. Say what real content is missing (projects, certifications, talks, volunteering, a profile line) and ask for it, or accept the empty space and tell the person.
 - Measures the four margins on the rendered page. Top, bottom, left and right must match within a few pixels.
+- Flags text running past the right margin, such as a long link.
 - Flags a wrapped line that leaves a short last line: for a two-line bullet, the second line must fill at least half the width.
 - Prints the font size of each text level, so you can confirm they are visibly different.
 - Lists the links found and flags any without an underline.
+
+## When the script flags short last lines
+
+The margin and text scale depend on the content, so wrapping changes after every edit. Run the script first, then tighten the flagged bullets: cut filler words, or add real detail the person has given. Never add a fact. Run it again, and repeat until clean. Tell the person which bullets were reworded, since the wording differs slightly from the Markdown rewrite.
 
 ## Always check by eye too
 
