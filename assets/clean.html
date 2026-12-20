@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>[Full Name] - CV</title>
+<style>
+  /* Clean preset. Change variables first, rules only if needed.
+     --fit is set by scripts/render.mjs to balance the page. Leave it at 0. */
+  :root {
+    --text: #222;
+    --heading: #333;
+    --muted: #555;
+    --rule: #333;
+    --link: #1a4f8b;
+    --margin: 0.6in;
+    --fit: 0px;
+    --font: "Lato", "Helvetica Neue", Helvetica, Arial, sans-serif;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; }
+  body { font-family: var(--font); color: var(--text); font-size: 10pt; line-height: 1.35; }
+  .page { padding: var(--margin); }
+  a { color: var(--link); text-decoration: underline; }
+
+  header { text-align: center; }
+  h1 { margin: 0; font-size: 28pt; font-weight: 400; color: var(--heading); line-height: 1.15; }
+  .contacts { margin-top: 4px; display: flex; justify-content: center; gap: 18px; font-size: 10pt; flex-wrap: wrap; }
+  .contacts span { display: inline-flex; align-items: center; gap: 6px; }
+  .contacts svg { width: 11pt; height: 11pt; fill: var(--heading); }
+
+  .profile { margin: 8px 0 0; text-align: left; }
+
+  section { margin-top: calc(11px + var(--fit)); }
+  h2 {
+    display: flex; align-items: center; gap: 12px;
+    margin: 0 0 5px; font-size: 14pt; font-weight: 700; color: var(--heading); line-height: 1.2;
+  }
+  h2::after { content: ""; flex: 1; border-top: 1.5px solid var(--rule); }
+
+  .entry { margin-top: calc(7px + var(--fit)); position: relative; padding-left: 0.22in; }
+  .entry:first-of-type { margin-top: 0; }
+  .entry::before { content: ""; position: absolute; left: 0.02in; top: 0.5em; width: 6px; height: 6px; border: 1.3px solid var(--heading); border-radius: 50%; }
+  .entry-date { font-size: 9.5pt; font-weight: 700; color: var(--muted); }
+  .entry-company { font-size: 10pt; color: var(--muted); }
+  .entry-title { font-size: 11.5pt; font-weight: 700; color: var(--heading); margin-top: 1px; }
+  .entry-title .caption { font-weight: 400; color: var(--muted); font-size: 10.5pt; }
+
+  ul { margin: 3px 0 0; padding-left: 0.18in; }
+  li { margin-top: calc(2px + var(--fit) * 0.15); }
+
+  .edu-row { display: grid; grid-template-columns: 1.9fr 2fr auto; gap: 12px; margin-top: 3px; }
+  .edu-row .school { font-weight: 700; }
+  .edu-row .degree { font-style: italic; }
+  .edu-row .dates { font-style: italic; text-align: right; white-space: nowrap; }
+
+  .skills p { margin: 3px 0 0; }
+  .skills b { font-weight: 700; }
+  .skills i { font-style: italic; }
+</style>
+</head>
+<body>
+<div class="page">
+
+  <header>
+    <h1>[Full Name]</h1>
+    <div class="contacts">
+      <span><svg viewBox="0 0 24 24"><path d="M6.6 10.8a15 15 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1z"/></svg>[phone]</span>
+      <span><svg viewBox="0 0 24 24"><path d="M4 4h16a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2zm8 7L4 6.5V8l8 4.5L20 8V6.5L12 11z"/></svg>[email]</span>
+      <span><svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-3.16 19.49c.5.09.68-.22.68-.48v-1.7c-2.78.6-3.37-1.34-3.37-1.34-.45-1.15-1.1-1.46-1.1-1.46-.9-.62.07-.6.07-.6 1 .07 1.53 1.03 1.53 1.03.9 1.52 2.34 1.08 2.9.83.09-.65.35-1.08.63-1.33-2.22-.25-4.55-1.11-4.55-4.94 0-1.09.39-1.98 1.03-2.68-.1-.25-.45-1.27.1-2.65 0 0 .84-.27 2.75 1.02a9.5 9.5 0 0 1 5 0c1.91-1.29 2.75-1.02 2.75-1.02.55 1.38.2 2.4.1 2.65.64.7 1.03 1.59 1.03 2.68 0 3.84-2.34 4.69-4.57 4.93.36.31.68.92.68 1.85v2.74c0 .27.18.58.69.48A10 10 0 0 0 12 2z"/></svg><a href="https://github.com/">[github.com/username]</a></span>
+    </div>
+  </header>
+
+  <!-- Optional. Facts and keywords, not adjectives. Delete if not needed. -->
+  <section>
+    <h2>Profile</h2>
+    <p class="profile" style="margin-top:0">[Two lines at most: role, years or domain, key stack, what you are looking for.]</p>
+  </section>
+
+  <section>
+    <h2>Experience</h2>
+    <!-- Repeat .entry per role -->
+    <div class="entry">
+      <div class="entry-date">[Mon YYYY - Mon YYYY]</div>
+      <div class="entry-company">[Company] - [what it does], [City, Country]</div>
+      <div class="entry-title">[Job title]</div>
+      <ul>
+        <li>[Past-tense verb, what you did, with which exact tools, and what changed: KPI]</li>
+        <li>[Second bullet]</li>
+      </ul>
+    </div>
+  </section>
+
+  <section>
+    <h2>Projects</h2>
+    <div class="entry">
+      <div class="entry-title"><a href="https://example.com">[Project name]</a> <span class="caption">- [one-line caption]</span></div>
+      <ul>
+        <li>[What it is, your part, the result, with technologies named inside]</li>
+      </ul>
+    </div>
+  </section>
+
+  <section>
+    <h2>Education</h2>
+    <div class="edu-row"><span class="school">[School]</span><span class="degree">[Degree]</span><span class="dates">[YYYY - YYYY]</span></div>
+  </section>
+
+  <section class="skills">
+    <h2>Skills</h2>
+    <p><b>Languages:</b> <i>[English, French]</i></p>
+    <p><b>Programming languages:</b> <i>[Python, TypeScript]</i></p>
+    <p><b>Frameworks and tools:</b> <i>[React, Docker, AWS]</i></p>
+  </section>
+
+</div>
+</body>
+</html>

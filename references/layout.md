@@ -1,6 +1,6 @@
 # Layout guidance
 
-General principles, not a template. Respect the person's own style when it is clear and consistent. Flag a choice only when it hurts reading, space or consistency.
+General principles, not a template. For the PDF, the two ready styles are in `templates.md`. Respect the person's own style when it is clear and consistent. Flag a choice only when it hurts reading, space or consistency.
 
 ## Page
 - Single column. Never accept two columns or a sidebar.
