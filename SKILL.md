@@ -16,23 +16,26 @@ Read `references/layout.md` and `references/writing-rules.md` first, and apply t
 - Best input: a PDF or image of the CV, so layout, design and colors can inform the rewrite. If the file has a layout, look at the rendered page, not only the extracted text.
 - With text only (pasted, LaTeX source, notes), still deliver. Say in the note that layout and colors were not judged.
 - A CV of 2 pages or more, a LinkedIn PDF export, a portfolio, GitHub or social profile is source material for building a one-page CV.
-- From those sources, add what the CV does not highlight and is worth it: talks, volunteering, certifications, side projects, writing, interests. Open links the person gives, when tools allow. Take only what the source shows, and flag anything that may belong to someone else or be out of date.
+- From those sources, add what the CV does not highlight and is worth it: talks, volunteering, certifications, side projects, writing, interests. Talks, mentoring, certifications and the like become rows in the Skills block, not new sections. Open links the person gives, when tools allow. Take only what the source shows, and flag anything that may belong to someone else or be out of date.
 
 ## First reply
 
-Create no file, even if tools allow it. Nothing outside the three parts below, no section headings for review, no layout or design critique, no line-by-line explanations.
+Create no file, even if tools allow it. Nothing outside the parts below, no section headings for review, no layout or design critique, no line-by-line explanations.
 
 ### 1. Note
-Two short sentences at most: how much work the CV needed, and the main reason. Add a clause if something limits the work: text only, so layout was not judged; an image, so links could not be checked.
+Two short sentences at most: how much work the CV needed, and the main reason. Add a short third only if something limits the work: text only, so layout was not judged; an image, so links could not be checked.
 
 ### 2. Rewrite
-The whole CV on one page, in Markdown inside one code block, so it copies cleanly. Every role and section, no "rest unchanged". Follow `references/writing-rules.md` and `references/layout.md`, and keep the person's own style where it works. Links written as Markdown links, `[placeholders]` visible.
+The whole CV, in Markdown inside one code block, so it copies cleanly. It must look like a CV: a header, then Experience, Projects if the source has them, Education, Skills. Follow `references/writing-rules.md` and `references/layout.md`, and keep the person's own style where it works. Links written as Markdown links, `[placeholders]` visible. No "rest unchanged".
 
-Size it for one page: about 9 to 14 bullets of two lines, or more if many fit on one line, plus header, education and skills. Prefer bullets that fit one line. If the person gave more, cut the oldest and least relevant first. Do not claim that bullets fit their lines: wrapping is only checked when the PDF is built.
+- **Every role keeps the same entry format**: company, title, place, dates, then bullets. Never collapse roles into a one-line list such as "Earlier roles". An older role gets fewer bullets (one or two), not another format.
+- **No invented sections.** Spoken languages, talks, mentoring, certifications, awards and volunteering are rows in the Skills block. A one-off talk, course or workshop (for example a 3-hour live course) goes in the `Speaking:` row, even if the source lists it as a job. Awards that only say "participation" are cut, and named in the Cut line. Keep a standalone section only if the person's own CV has one. Languages never go in the header.
+- **A thin or empty role is the most important one to scaffold**, especially the current job. Give it the fullest set, 4 to 6 bullet slots, each with a specific prompt drawn from the title, company, product and stack (what you own, which stack, scale, a number, who you worked with). The person deletes the ones that do not apply. Never leave a current role with two generic placeholders.
+- Keep every professional fact. When the CV is too long for one page, trim the oldest roles to fewer bullets and name what was trimmed. The PDF step checks the fit, so do not shrink the content for it now.
 
 ### 3. Loose ends
 Short, under the code block:
-- **Fill in:** the `[placeholders]` as terse questions, grouped by role or section, one line each. Only what would change the CV. Add the AI-usage question here for IT roles when the CV shows none.
+- **Fill in:** the `[placeholders]` as short questions, grouped by role, one line each, starting with the thinnest role. As many as the CV needs, since only the explanations are kept short. Add the AI-usage question for IT roles when the CV shows none.
 - **Cut:** one line, no more, naming what was removed or merged, so the person can ask for it back.
 - **Added:** one line, only if something came from another source.
 
@@ -56,7 +59,7 @@ If tools cannot create files, give a text mock in a code block so positions are 
 ## Rules
 
 - Never invent a metric, tool, responsibility, date or title. Use a `[placeholder]`.
-- Keep every professional fact that fits on one page. Cut the oldest and least relevant first, and name what was cut.
+- Keep every professional fact. If something must go for space, cut the oldest and least relevant first, and name what was cut.
 - Answer in the person's language. Write the rewrite in the CV's language, unless a target job says otherwise.
 - If only one language version exists and offers may come in another, suggest preparing it.
 - With a job description, also order bullets and skills by what it asks for, and state the gaps.

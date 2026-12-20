@@ -11,7 +11,7 @@ General principles, not a template. For the PDF, the two ready styles are in `te
 
 ## Header
 - The name stands out, and contacts are easy to find.
-- The target title, current employer, what the person is looking for, languages or work authorization are all welcome when useful. None is mandatory.
+- The target title, current employer, what the person is looking for or work authorization are welcome when useful. None is mandatory. Spoken languages do not go in the header.
 
 ## Photo
 - Not needed on a technical CV. If the person keeps it, it stays small and takes little room.
@@ -34,5 +34,5 @@ General principles, not a template. For the PDF, the two ready styles are in `te
 
 ## Section order
 - Experience comes first in most cases. Education goes above it only when it is the stronger proof of what the person can do.
-- Include only the sections that apply. None of the secondary ones is required.
-- Skills, languages, certifications, achievements, community work, volunteering and interests can be grouped compactly, in whatever form suits the CV.
+- Include only the sections that apply: Experience, Projects if the source has them, Education, Skills. Do not invent sections.
+- Spoken languages, talks and speaking, mentoring, certifications, awards, volunteering and interests are rows inside the Skills block (for example `Languages:`, `Speaking:`, `Community:`), not sections of their own. A standalone section is kept only if the person's own CV already has one.

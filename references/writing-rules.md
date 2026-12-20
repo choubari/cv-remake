@@ -39,7 +39,7 @@
 - Link and date them when possible, and say what they cover.
 
 ## Skills
-- Group them, and keep spoken languages with them or in the header.
+- Group them, and keep spoken languages in the same block. Never in the header.
 
 ## Consistency
 - One language throughout.
