@@ -36,4 +36,4 @@ Avoid:
 
 ## Filling a template
 
-Keep the class names and the structure. Replace the sample content only. Repeat the `entry` block per role, the `li` per bullet, the `section` per section. Delete sections that do not apply.
+Keep a `[placeholder]` in one piece: never split one on its commas into separate skill items. Keep the class names and the structure. Replace the sample content only. Repeat the `entry` block per role, the `li` per bullet, the `section` per section. Delete sections that do not apply.

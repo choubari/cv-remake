@@ -66,6 +66,30 @@ const measure = (pageH, pageW) =>
     return { top, bottom: H - bottom, left: padL, right: padR, contentBottom: bottom, overflowX: Math.max(0, right - (W - padR)), minLeft: left, padL };
   }, [pageH, pageW]);
 
+const findShorts = () =>
+  page.evaluate(() => {
+  const out = [];
+  for (const el of document.querySelectorAll('li, p')) {
+    const r = document.createRange();
+    r.selectNodeContents(el);
+    const rects = [...r.getClientRects()].filter((b) => b.width > 1);
+    const lines = new Map();
+    for (const b of rects) {
+      const k = Math.round(b.top / 3);
+      const cur = lines.get(k) || { l: Infinity, r: 0 };
+      cur.l = Math.min(cur.l, b.left); cur.r = Math.max(cur.r, b.right);
+      lines.set(k, cur);
+    }
+    const ls = [...lines.entries()].sort((a, b) => a[0] - b[0]).map((e) => e[1].r - e[1].l);
+    if (ls.length < 2) continue;
+    const full = el.getBoundingClientRect().width;
+    const last = ls[ls.length - 1];
+    const min = ls.length === 2 ? 0.5 : 0.25;
+    if (last < full * min) out.push(`"${el.textContent.trim().slice(0, 60)}..." last line ${Math.round((last / full) * 100)}% of width`);
+  }
+  return out;
+});
+
 // 1. Solve the page setup so all four margins are equal and the page is full.
 //    One looseness knob t from 0 (tight) to 1 (loose) moves margin, text scale and line height together,
 //    so short CVs get airier pages and long CVs get denser ones. Small spacing between blocks fine-tunes.
@@ -122,6 +146,31 @@ if (f(m) > TOL) { // leftover gap (a line wrap can jump): spread it as spacing b
     m = await apply();
   }
 }
+
+// Orphan-aware refinement: loosening the page narrows the lines and can create short last lines.
+// Try slightly tighter setups (a little less margin and text size) and balance them with block spacing.
+if ((await findShorts()).length) {
+  const best = { t: state.t, fit: state.fit };
+  const t0 = state.t;
+  let found = false;
+  for (let k = 1; k <= 30 && !found; k++) {
+    const t = t0 - k * 0.01;
+    if (t < 0) break;
+    state.t = t; state.fit = 0;
+    m = await apply();
+    if (f(m) < 0) continue;
+    if (f(m) > TOL) {
+      let lo = 0, hi = MAX_FIT;
+      state.fit = hi; m = await apply();
+      if (f(m) < 0) {
+        for (let i = 0; i < 12; i++) { const mid = (lo + hi) / 2; state.fit = mid; m = await apply(); if (f(m) >= 0) lo = mid; else hi = mid; }
+        state.fit = lo; m = await apply();
+      }
+    }
+    if (Math.abs(f(m)) <= TOL && !(await findShorts()).length) found = true;
+  }
+  if (!found) { state.t = best.t; state.fit = best.fit; m = await apply(); }
+}
 const q = params();
 report.push(`page setup: margin ${(q.margin / 96).toFixed(2)}in, text scale ${q.scale.toFixed(2)} (body ${(10 * q.scale).toFixed(1)}pt), line height ${q.lh.toFixed(2)}, spacing added between blocks ${state.fit.toFixed(1)}px`);
 
@@ -144,31 +193,17 @@ if (spread > TOL) {
 }
 
 // 4. Short last lines in bullets and paragraphs.
-const shorts = await page.evaluate(() => {
-  const out = [];
-  for (const el of document.querySelectorAll('li, p')) {
-    const r = document.createRange();
-    r.selectNodeContents(el);
-    const rects = [...r.getClientRects()].filter((b) => b.width > 1);
-    const lines = new Map();
-    for (const b of rects) {
-      const k = Math.round(b.top / 3);
-      const cur = lines.get(k) || { l: Infinity, r: 0 };
-      cur.l = Math.min(cur.l, b.left); cur.r = Math.max(cur.r, b.right);
-      lines.set(k, cur);
-    }
-    const ls = [...lines.entries()].sort((a, b) => a[0] - b[0]).map((e) => e[1].r - e[1].l);
-    if (ls.length < 2) continue;
-    const full = el.getBoundingClientRect().width;
-    const last = ls[ls.length - 1];
-    const min = ls.length === 2 ? 0.5 : 0.25;
-    if (last < full * min) out.push(`"${el.textContent.trim().slice(0, 60)}..." last line ${Math.round((last / full) * 100)}% of width`);
-  }
-  return out;
-});
+const shorts = await findShorts();
+const placeholderCount = await page.evaluate(() => (document.body.innerText.match(/\[[^\]]+\]/g) || []).length);
 if (shorts.length) {
-  failed = true;
-  report.push(`FAIL short last lines (tighten the text or add real detail):\n  - ${shorts.join('\n  - ')}`);
+  const list = `\n  - ${shorts.join('\n  - ')}`;
+  if (placeholderCount > 0) {
+    // Draft with placeholders: the wording will change when they are filled, so wrapping is not final.
+    report.push(`WARN short last lines, not final while ${placeholderCount} placeholders remain. Run again after they are filled, then tighten:${list}`);
+  } else {
+    failed = true;
+    report.push(`FAIL short last lines (tighten the text or add real detail):${list}`);
+  }
 } else report.push('OK no short last lines');
 
 // 5. Text levels and links.

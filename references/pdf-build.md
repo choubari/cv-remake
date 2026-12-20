@@ -22,7 +22,7 @@ If there is no browser or no way to run the script, say so, and give a text mock
 
 - Renders with print styles and exports the PDF, plus a preview image.
 - **Solves the page setup** so the page is full and all four margins are equal. One knob moves the page margin (0.40in to 1.00in), the text scale (body 9.5pt to 11pt) and the line height together: short CVs get an airier page, long ones a denser page. Then it adds up to 16px of spacing between blocks to fine-tune. Check the "page setup" line it prints.
-- **Refuses** when the content needs more than one page at the tightest setup, and says by how many pixels. Cut or tighten content, never shrink below 9.5pt.
+- **Refuses** when the content needs more than one page at the tightest setup, and says by how many pixels. Cut or tighten content, never shrink below 9.5pt. Tell the person what you cut or merged, oldest and least relevant first, no fact lost that fits. Clean holds about three fewer bullets than Classic: if Clean refuses, offer Classic or a cut, and say which.
 - **Says "too short"** when the page cannot be filled even at the loosest setup. Do not stretch it further. Say what real content is missing (projects, certifications, talks, volunteering, a profile line) and ask for it, or accept the empty space and tell the person.
 - Measures the four margins on the rendered page. Top, bottom, left and right must match within a few pixels.
 - Flags text running past the right margin, such as a long link.
@@ -31,6 +31,8 @@ If there is no browser or no way to run the script, say so, and give a text mock
 - Lists the links found and flags any without an underline.
 
 ## When the script flags short last lines
+
+While `[placeholders]` remain, the flag is a warning: the wording changes when they are filled, so the wrapping is not final. Build the draft, then run the script again after the person answers, and tighten then. With no placeholders left, it is a failure.
 
 The margin and text scale depend on the content, so wrapping changes after every edit. Run the script first, then tighten the flagged bullets: cut filler words, or add real detail the person has given. Never add a fact. Run it again, and repeat until clean. Tell the person which bullets were reworded, since the wording differs slightly from the Markdown rewrite.
 

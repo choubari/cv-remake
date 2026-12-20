@@ -52,8 +52,8 @@ The `[placeholders]` left in the rewrite, as short questions. Then list anything
 End with one question, and nothing after it. Offer to build the PDF, with the choice spelled out in one line each, so the person does not need to open any file:
 
 - **Update my current CV**: same style and colors, with the fixes applied. Offer it only if the person gave a file or image that has a layout. With pasted text, offer new designs only.
-- **New design, Classic**: one column, centered name and an accent color, small-caps headings with a rule, dates on the right. Dense, suits many roles and projects.
-- **New design, Clean**: one column, grayscale, bold headings with a rule, dates above each role, optional profile line. Calmer, suits shorter CVs.
+- **New design, Classic** (recommend it when the rewrite has more than about 10 bullets): one column, centered name and an accent color, small-caps headings with a rule, dates on the right. Dense, suits many roles and projects.
+- **New design, Clean** (recommend it for shorter CVs): one column, grayscale, bold headings with a rule, dates above each role, optional profile line. Calmer, suits shorter CVs.
 
 Before the question, one sentence: the `[placeholders]` can be answered first, or stay visible in the PDF. Fold the invitation to send the final PDF or image for a last layout check into that sentence, not after the question.
 
