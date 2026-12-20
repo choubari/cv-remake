@@ -2,20 +2,18 @@
 
 **Turn a tech CV into a clear, one-page CV that shows what you actually did.**
 
-A Claude skill that reviews your CV bluntly, rewrites it in Markdown, then builds the PDF if you want it.
+A Claude skill that rewrites your CV concisely in Markdown, then explains the changes or builds the PDF if you want.
 
 ## What you get
 
-**Step 1, in the first reply (text only):**
-- **An honest review** of layout, design, structure and content, tied to your own lines, including what already works
-- **The reasons behind each change**, so you learn why a line was rewritten that way
-- **A full one-page rewrite in Markdown**, easy to copy
+**First reply (short, text only):**
+- **A one-page rewrite in Markdown**, easy to copy, keeping what works in your style
 - **Sharper experience**: impact, KPIs, keywords, AI usage, leadership and teamwork
-- **No invented facts**: missing information is left as a placeholder for you to fill in
+- **No invented facts**: missing information is left as a `[placeholder]`, with a short list of what to fill in and what was cut
 
-**Step 2, only if you say yes (PDF):**
-- **Update my current CV**: your style, with the fixes applied
-- **A new design**: Classic or Clean, built from an HTML template and checked automatically (one page, equal margins, no orphan words, underlined links)
+**Then, if you ask:**
+- **"Explain why"**: a review of layout, structure and content, tied to your own lines, with the reason behind each change
+- **"Build the PDF"**: update your current style, or a new design (Classic or Clean), built from an HTML template and checked automatically (one page, equal margins, no orphan words, underlined links)
 
 ## What it cares about
 
@@ -26,7 +24,7 @@ A Claude skill that reviews your CV bluntly, rewrites it in Markdown, then build
 
 ## How to use it
 
-Attach your CV as a PDF or image and ask Claude to remake it. Add a job description to tailor it. Claude answers with the review and the Markdown rewrite, then asks whether you want the PDF.
+Attach your CV as a PDF or image and ask Claude to remake it. Add a job description to tailor it. Claude answers with a short note and the Markdown rewrite, then asks whether you want the PDF or an explanation of the changes.
 
 You can also share a longer CV, a LinkedIn PDF export, your portfolio or your GitHub as source material.
 
@@ -40,7 +38,7 @@ npx skills add choubari/cv-remake
 
 Add `-g` to make it available in all your projects.
 
-The PDF step needs Playwright with Chromium (`npm i playwright && npx playwright install chromium`). Without it, you still get the full review and the Markdown rewrite.
+The PDF step needs Playwright with Chromium (`npm i playwright && npx playwright install chromium`). Without it, you still get the Markdown rewrite and the explanation.
 
 **Claude app**: download `cv-remake.skill` from the [latest release](https://github.com/choubari/cv-remake/releases/latest) and upload it as a skill, if your plan or organization allows it.
 

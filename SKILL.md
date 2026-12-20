@@ -1,73 +1,63 @@
 ---
 name: "cv-remake"
-description: Review a software engineer's CV on layout, design, structure and content, then give a full rewrite in Markdown with the reasons behind each change, and offer to build the PDF. Use when someone shares a technical CV or resume, even with no other instruction, or asks to roast, review, improve or tailor one.
+description: Rewrite a software engineer's CV, concisely, as a one-page Markdown draft. Then offer to build the PDF or to explain the reasons behind the changes. Use when someone shares a technical CV or resume, even with no other instruction, or asks to roast, review, improve or tailor one.
 ---
 
 # CV remake
 
-A CV is enough input. Do not ask which mode, and do not ask questions before delivering. Review it, then rewrite it.
+A CV is enough input. Do not ask which mode, and do not ask questions before delivering.
 
-Work in two steps:
+The first reply is short: a two-line note and the rewrite. The review, the reasons and the PDF come afterwards, only if the person asks. Never make the first reply a report.
 
-1. **First reply: text only.** The review, the explanations and the full rewrite in Markdown. Create no file, no PDF, no HTML, even if tools allow it.
-2. **Follow-up: the PDF**, built only after the person says yes.
-
-Read `references/layout.md` and `references/writing-rules.md` first. They are general guidance, not a fixed format.
+Read `references/layout.md` and `references/writing-rules.md` first, and apply them silently while you rewrite. They are general guidance, not a fixed format.
 
 ## Input
 
-- Best input: a PDF or image of the CV, needed to judge layout, design and colors. If the file has a layout, look at the rendered page, not only the extracted text.
-- From an image, text selectability and whether links really work cannot be checked. Say so in one clause.
-- With text only (pasted, LaTeX source, notes), still deliver, say that layout and colors were not judged, and ask for a PDF or image.
+- Best input: a PDF or image of the CV, so layout, design and colors can inform the rewrite. If the file has a layout, look at the rendered page, not only the extracted text.
+- With text only (pasted, LaTeX source, notes), still deliver. Say in the note that layout and colors were not judged.
 - A CV of 2 pages or more, a LinkedIn PDF export, a portfolio, GitHub or social profile is source material for building a one-page CV.
 - From those sources, add what the CV does not highlight and is worth it: talks, volunteering, certifications, side projects, writing, interests. Open links the person gives, when tools allow. Take only what the source shows, and flag anything that may belong to someone else or be out of date.
 
-## First reply, in this order
+## First reply
 
-Open with two short sentences at most: how much work the CV needs, and the main reason.
+Create no file, even if tools allow it. Nothing outside the three parts below, no section headings for review, no layout or design critique, no line-by-line explanations.
 
-### 1. What already works
-The choices worth keeping, named at the exact spot on the page: a strong bullet, a clear KPI, a good section order, a layout choice that reads well. Short, and specific to this CV. The rewrite keeps these.
+### 1. Note
+Two short sentences at most: how much work the CV needed, and the main reason. Add a clause if something limits the work: text only, so layout was not judged; an image, so links could not be checked.
 
-### 2. Layout and design
-Judge this CV's own choices against `references/layout.md`.
+### 2. Rewrite
+The whole CV on one page, in Markdown inside one code block, so it copies cleanly. Every role and section, no "rest unchanged". Follow `references/writing-rules.md` and `references/layout.md`, and keep the person's own style where it works. Links written as Markdown links, `[placeholders]` visible.
 
-### 3. Structure
-Section order, missing or useless sections, how each role is built, where skills and tools live.
+Size it for one page: about 9 to 14 bullets of two lines, or more if many fit on one line, plus header, education and skills. Prefer bullets that fit one line. If the person gave more, cut the oldest and least relevant first. Do not claim that bullets fit their lines: wrapping is only checked when the PDF is built.
 
-### 4. Content
-For each weak line: quote it, say what is wrong with it, write the replacement, and say **why it is written that way** (the verb, the metric, the keyword or the cut). Include typos, inconsistencies, filler, missing KPIs, AI usage, and leadership or teamwork.
+### 3. Loose ends
+Short, under the code block:
+- **Fill in:** the `[placeholders]` as terse questions, grouped by role or section, one line each. Only what would change the CV. Add the AI-usage question here for IT roles when the CV shows none.
+- **Cut:** one line, no more, naming what was removed or merged, so the person can ask for it back.
+- **Added:** one line, only if something came from another source.
 
-For sections 2 to 4: each point names the exact spot on the page, the problem and the change. No point that could be pasted onto another CV. Cover every real problem, worst first within each section, with no fixed count. Be blunt about the document, never about the person.
+### 4. Closing question
+End with one question, and nothing after it. Offer both follow-ups:
 
-### 5. Proposed rewrite
-The whole CV on one page, in Markdown inside one code block so it copies cleanly. Every role and section, no "rest unchanged". Follow `references/layout.md` and `references/writing-rules.md`, and keep the person's own style where it works. Do not claim that bullets fit their lines: wrapping is only checked when the PDF is built. Links written as Markdown links, `[placeholders]` visible.
+> Want me to **build the PDF**, or **explain why** I wrote it this way? For the PDF I'd pick [Classic / Clean][, or keep your current style].
 
-Size it for one page. A page holds about 9 to 14 bullets of two lines, or more if many fit on one line, plus header, education and skills. Prefer bullets that fit one line. If the person gave more, cut the oldest and least relevant first. Leave room for the placeholders to be filled in.
+Recommend Classic when the rewrite has more than about 10 bullets, Clean otherwise. Mention "keep your current style" only if the person gave a file or image with a layout. The styles are described when they choose the PDF, not here.
 
-### 6. To fill in
-The `[placeholders]` left in the rewrite, as short questions. Then list anything removed and why, and what was added from other sources.
+## If they ask why: the review
 
-### 7. Closing question
-End with one question, and nothing after it. Offer to build the PDF, with the choice spelled out in one line each, so the person does not need to open any file:
+Read `references/review.md` and answer with it. Do not rewrite the CV again, and do not build a PDF unless they ask. End by offering the PDF.
 
-- **Update my current CV**: same style and colors, with the fixes applied. Offer it only if the person gave a file or image that has a layout. With pasted text, offer new designs only.
-- **New design, Classic** (recommend it when the rewrite has more than about 10 bullets): one column, centered name and an accent color, small-caps headings with a rule, dates on the right. Dense, suits many roles and projects.
-- **New design, Clean** (recommend it for shorter CVs): one column, grayscale, bold headings with a rule, dates above each role, optional profile line. Calmer, suits shorter CVs.
+## If they want the PDF
 
-Before the question, one sentence: the `[placeholders]` can be answered first, or stay visible in the PDF. Fold the invitation to send the final PDF or image for a last layout check into that sentence, not after the question.
-
-## Follow-up: the PDF
-
-Only after the person answers the closing question. Read `references/pdf-build.md` and `references/templates.md`, then build it. Use the rewrite already delivered, plus any answers to the placeholders. Do not rewrite the content again unless asked.
+Read `references/pdf-build.md` and `references/templates.md`. If they have not said which style, ask in one line, naming Classic (dense, dates on the right) and Clean (calmer, grayscale, dates above each role), and "update my current style" when it applies. Use the rewrite already delivered, plus any answers to the placeholders. Do not rewrite the content again unless asked.
 
 If tools cannot create files, give a text mock in a code block so positions are visible, and note which links are underlined.
 
 ## Rules
 
 - Never invent a metric, tool, responsibility, date or title. Use a `[placeholder]`.
-- Keep every professional fact that fits on one page. Cut the oldest and least relevant first, and list what was cut in section 6.
-- Review in the person's language. Write the rewrite in the CV's language, unless a target job says otherwise.
+- Keep every professional fact that fits on one page. Cut the oldest and least relevant first, and name what was cut.
+- Answer in the person's language. Write the rewrite in the CV's language, unless a target job says otherwise.
 - If only one language version exists and offers may come in another, suggest preparing it.
 - With a job description, also order bullets and skills by what it asks for, and state the gaps.
 - Do not produce a DOCX or LaTeX file unless asked.

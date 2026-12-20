@@ -1,6 +1,6 @@
 # Style presets
 
-Two ready templates in `assets/`. Both are one column, one page, real text, underlined links. Pick by the person's answer to the closing question.
+Two ready templates in `assets/`. Both are one column, one page, real text, underlined links. Pick by the person's choice when they ask for the PDF.
 
 ## Update my current CV
 
