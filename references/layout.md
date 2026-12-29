@@ -6,7 +6,7 @@ General principles, not a template. For the PDF, the two ready styles are in `te
 - Single column. Never accept two columns or a sidebar.
 - One page, whatever the experience. Condense a longer CV without unreadable type or tight margins.
 - Real selectable text. No text inside images, no skill ratings.
-- Equal margins on all sides, checked on the rendered page. Extra space at the bottom is a defect: say what real content should fill it, and do not stretch type or spacing.
+- Equal margins on all sides, checked on the rendered page. Aim for about 0.5in, never more than 0.6in. Extra space at the bottom is a defect: say what real content should fill it, and do not stretch type or spacing.
 - Wrapped text must not leave a last line with only a few words.
 
 ## Header

@@ -32,11 +32,11 @@ const { chromium } = loadPlaywright();
 // Paper size in CSS pixels (96 per inch).
 const SIZE = { letter: { w: 816, h: 1056, css: '8.5in 11in' }, a4: { w: 794, h: 1123, css: '210mm 297mm' } }[paper];
 const TOL = 6; // px tolerance on margins
-const MAX_FIT = 16; // px of extra spacing between blocks
+const MAX_FIT = 24; // px of extra spacing between blocks
 const MIN_M = 0.4 * 96; // smallest page margin, px
-const MAX_M = 1.0 * 96; // largest page margin, px
+const MAX_M = 0.6 * 96; // largest page margin, px
 const MIN_SCALE = 0.95; // smallest text scale (body stays at 9.5pt or more)
-const MAX_SCALE = 1.1; // largest text scale (11pt body)
+const MAX_SCALE = 1.15; // largest text scale (11.5pt body)
 
 const browser = await chromium.launch();
 const page = await browser.newPage({ viewport: { width: SIZE.w, height: SIZE.h } });

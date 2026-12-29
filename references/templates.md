@@ -26,7 +26,7 @@ Do not use a preset. Reproduce the person's own layout: colors, fonts, heading s
 
 ## Lessons from the examples these styles come from
 
-Keep: strong name hierarchy, headings that are easy to find, generous but equal margins, education readable at a glance.
+Keep: strong name hierarchy, headings that are easy to find, moderate, equal margins (0.6in at most), education readable at a glance.
 
 Avoid:
 - Tiny grey body text. Body stays at 9.5pt or more, and dark.

@@ -21,7 +21,7 @@ If there is no browser or no way to run the script, say so, and give a text mock
 ## What the script does
 
 - Renders with print styles and exports the PDF, plus a preview image.
-- **Solves the page setup** so the page is full and all four margins are equal. One knob moves the page margin (0.40in to 1.00in), the text scale (body 9.5pt to 11pt) and the line height together: short CVs get an airier page, long ones a denser page. Then it adds up to 16px of spacing between blocks to fine-tune. Check the "page setup" line it prints.
+- **Solves the page setup** so the page is full and all four margins are equal. One knob moves the page margin (0.40in to 0.60in, about 0.5in in the middle of the range), the text scale (body 9.5pt to 11.5pt) and the line height together: short CVs get an airier page, long ones a denser page. Then it adds up to 24px of spacing between blocks to fine-tune. Check the "page setup" line it prints.
 - **Refuses** when the content needs more than one page at the tightest setup, and says by how many pixels. Cut or tighten content, never shrink below 9.5pt. Tell the person what you cut or merged, oldest and least relevant first, no fact lost that fits. Clean holds about three fewer bullets than Classic: if Clean refuses, offer Classic or a cut, and say which.
 - **Says "too short"** when the page cannot be filled even at the loosest setup. Do not stretch it further. Say what real content is missing (projects, certifications, talks, volunteering, a profile line) and ask for it, or accept the empty space and tell the person.
 - Measures the four margins on the rendered page. Top, bottom, left and right must match within a few pixels.
