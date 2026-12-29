@@ -4,6 +4,10 @@
 
 A Claude skill that rewrites your CV concisely in Markdown, then explains the changes or builds the PDF if you want.
 
+[![Watch the demo on YouTube](https://img.youtube.com/vi/cNPHIqBp_bI/maxresdefault.jpg)](https://youtu.be/cNPHIqBp_bI)
+
+**▶ [Watch the demo on YouTube](https://youtu.be/cNPHIqBp_bI)**
+
 ## What you get
 
 **First reply (short, text only):**
